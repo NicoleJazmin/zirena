@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZIRENA | Consultoría tecnológica</title>
-  <meta name="description" content="ZIRENA es una consultoría tecnológica para pymes, emprendedores y profesionales independientes. Análisis de datos, automatización de procesos e inteligencia artificial aplicada.">
+  <title>ZIRENA | Análisis de datos para pymes y emprendedores</title>
+  <meta name="description" content="Ordeno tus datos y los convierto en paneles claros para que tomes decisiones con seguridad. Análisis de datos para pymes, emprendedores y profesionales independientes en Chile.">
   <meta name="theme-color" content="#101C2A">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:title" content="ZIRENA | Análisis de datos para pymes y emprendedores">
+  <meta property="og:description" content="Ordeno tus datos y los convierto en paneles claros para que tomes decisiones con seguridad.">
+  <meta property="og:url" content="https://zirena.cl">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101C2A'/%3E%3Cpath d='M16 48 L32 14 L48 48' fill='none' stroke='%23F4F2ED' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='41' r='4' fill='%2362A6A8'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -182,8 +187,15 @@
     .trans-item small { display: block; font-size: .78rem; color: var(--petroleo); text-decoration: line-through; text-decoration-color: rgba(36, 75, 90, .4); }
     .trans-item strong { display: block; margin-top: 4px; font-weight: 600; font-size: 1.05rem; }
 
-    /* Servicios */
-    .servicios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    /* Situaciones familiares */
+    .soluciones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .solucion { background: var(--blanco); border-left: 3px solid var(--turquesa); border-radius: 4px var(--radio) var(--radio) 4px; padding: 26px 28px; }
+    .solucion .situacion { font-weight: 600; font-size: 1.05rem; }
+    .solucion .resultado { margin-top: 8px; color: var(--petroleo); font-size: .93rem; }
+    .solucion .resultado::before { content: "→ "; color: var(--turquesa); font-weight: 600; }
+
+    /* Servicio */
+    .servicio-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; }
     .tarjeta {
       background: var(--marfil); border: 1px solid var(--niebla); border-radius: var(--radio);
       padding: 34px 30px; display: flex; flex-direction: column;
@@ -197,31 +209,19 @@
     .tarjeta li { position: relative; padding-left: 20px; font-size: .9rem; margin-bottom: 9px; }
     .tarjeta li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--turquesa); }
     .tarjeta .herramientas { margin-top: auto; padding-top: 20px; font-size: .78rem; letter-spacing: .06em; color: var(--petroleo); }
-
-    /* Soluciones */
-    .soluciones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .solucion { background: var(--blanco); border-left: 3px solid var(--turquesa); border-radius: 4px var(--radio) var(--radio) 4px; padding: 26px 28px; }
-    .solucion .situacion { font-weight: 600; font-size: 1.05rem; }
-    .solucion .resultado { margin-top: 8px; color: var(--petroleo); font-size: .93rem; }
-    .solucion .resultado::before { content: "→ "; color: var(--turquesa); font-weight: 600; }
-
-    /* Proyectos */
-    .proyectos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .proyecto { border: 1px dashed rgba(98, 166, 168, .55); border-radius: var(--radio); padding: 30px 28px; background: rgba(36, 75, 90, .25); }
-    .proyecto .estado { display: inline-block; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--turquesa); border: 1px solid rgba(98, 166, 168, .5); border-radius: 999px; padding: 4px 12px; }
-    .proyecto h3 { font-weight: 600; font-size: 1.12rem; margin: 18px 0 10px; line-height: 1.3; }
-    .proyecto p { font-size: .9rem; color: var(--niebla); }
-    .nota-proyectos { margin-top: 28px; font-size: .85rem; color: var(--niebla); opacity: .85; }
+    .tarjeta-recibes { background: var(--azul); border-color: var(--azul); color: var(--marfil); }
+    .tarjeta-recibes > p { color: var(--niebla); }
+    .tarjeta-recibes ul { border-top-color: rgba(215, 217, 213, .2); }
 
     /* Metodología */
-    .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: paso; }
+    .pasos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; counter-reset: paso; }
     .paso { position: relative; padding-top: 26px; border-top: 2px solid var(--niebla); }
     .paso::before {
       counter-increment: paso; content: "0" counter(paso);
       position: absolute; top: -13px; left: 0; background: var(--marfil);
       padding-right: 12px; font-weight: 600; font-size: .85rem; letter-spacing: .15em; color: var(--turquesa);
     }
-    .paso h3 { font-weight: 600; font-size: 1.1rem; margin-bottom: 8px; }
+    .paso h3 { font-weight: 600; font-size: 1.05rem; margin-bottom: 8px; }
     .paso p { font-size: .9rem; color: var(--petroleo); }
     .principio {
       margin-top: 56px; padding: 30px 34px; border-radius: var(--radio);
@@ -231,13 +231,35 @@
     .principio span { color: var(--niebla); font-size: .93rem; }
     .principio .punto { width: 14px; height: 14px; border-radius: 50%; background: var(--turquesa); flex: none; }
 
-    /* Sobre */
+    /* Confianza */
+    .pilares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .pilar {
+      background: rgba(36, 75, 90, .35); border: 1px solid rgba(98, 166, 168, .3);
+      border-radius: var(--radio); padding: 28px 24px;
+    }
+    .pilar h3 { font-weight: 600; font-size: 1.08rem; margin: 12px 0 8px; line-height: 1.3; }
+    .pilar p { font-size: .9rem; color: var(--niebla); }
+    .nota-confianza {
+      margin-top: 32px; padding-left: 18px; border-left: 2px solid var(--turquesa);
+      font-size: .95rem; color: var(--niebla);
+    }
+
+    /* Sobre mí */
     .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
     .sobre-texto p { color: var(--petroleo); margin-bottom: 16px; }
+    .sobre-texto p strong { color: var(--azul); font-weight: 600; }
     .valores { display: grid; gap: 16px; }
     .valor { background: var(--marfil); border-radius: var(--radio); padding: 22px 26px; border: 1px solid var(--niebla); }
     .valor h3 { font-weight: 600; font-size: 1rem; }
     .valor p { margin-top: 6px; font-size: .9rem; color: var(--petroleo); }
+
+    /* Proyectos */
+    .proyectos { display: grid; grid-template-columns: minmax(0, 560px); }
+    .proyecto { border: 1px dashed rgba(36, 75, 90, .45); border-radius: var(--radio); padding: 30px 28px; background: var(--blanco); }
+    .proyecto .estado { display: inline-block; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--petroleo); border: 1px solid rgba(36, 75, 90, .35); border-radius: 999px; padding: 4px 12px; }
+    .proyecto h3 { font-weight: 600; font-size: 1.12rem; margin: 18px 0 10px; line-height: 1.3; }
+    .proyecto p { font-size: .9rem; color: var(--petroleo); }
+    .nota-proyectos { margin-top: 28px; font-size: .85rem; color: var(--petroleo); opacity: .85; }
 
     /* Contacto */
     .contacto { text-align: center; position: relative; overflow: hidden; }
@@ -250,7 +272,31 @@
     .contacto h2 { max-width: 640px; margin: 0 auto; }
     .contacto p { max-width: 520px; margin: 18px auto 0; color: var(--niebla); }
     .contacto .hero-acciones { justify-content: center; }
-    .contacto small { display: block; margin-top: 26px; color: var(--niebla); opacity: .8; font-size: .85rem; }
+
+    .formulario { max-width: 560px; margin: 40px auto 0; text-align: left; display: grid; gap: 18px; }
+    .campo label { display: block; font-weight: 500; font-size: .88rem; margin-bottom: 6px; color: var(--marfil); }
+    .campo .opc { font-weight: 400; color: var(--niebla); opacity: .8; }
+    .campo input, .campo textarea {
+      width: 100%; font: inherit; font-size: .95rem; color: var(--marfil);
+      background: rgba(244, 242, 237, .07); border: 1px solid rgba(215, 217, 213, .35);
+      border-radius: 10px; padding: 13px 16px;
+    }
+    .campo textarea { min-height: 140px; resize: vertical; }
+    .campo input::placeholder, .campo textarea::placeholder { color: rgba(215, 217, 213, .55); }
+    .campo input:focus, .campo textarea:focus { border-color: var(--turquesa); }
+    .formulario button.btn { justify-self: start; cursor: pointer; font-family: inherit; }
+    .formulario button.btn:disabled { opacity: .6; cursor: wait; transform: none; }
+    .contacto .form-nota { margin: 0; max-width: none; text-align: left; font-size: .8rem; color: var(--niebla); opacity: .85; }
+    .contacto .form-estado { min-height: 1.4em; font-size: .92rem; opacity: 1; }
+    .contacto .form-estado.ok { color: var(--turquesa); }
+    .contacto .form-estado.error { color: #f2b8a8; }
+    .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .adjuntar { max-width: 560px; margin: 48px auto 0; padding-top: 32px; border-top: 1px solid rgba(215, 217, 213, .18); }
+    .adjuntar strong { font-weight: 600; font-size: 1.05rem; }
+    .contacto .adjuntar p { margin-top: 8px; font-size: .9rem; }
+    .adjuntar .hero-acciones { margin-top: 20px; }
+    .contacto .adjuntar .nota-mini { font-size: .8rem; opacity: .8; margin-top: 16px; }
 
     /* Footer */
     footer { background: #0b141f; color: var(--niebla); padding: 44px 0; }
@@ -260,11 +306,13 @@
     .foot-desc { margin-top: 8px; font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--turquesa); }
 
     /* ---------- Responsive ---------- */
+    @media (max-width: 1060px) {
+      .pasos { grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
+      .pilares { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 960px) {
-      .hero-grid, .sobre-grid { grid-template-columns: 1fr; }
+      .hero-grid, .sobre-grid, .servicio-grid { grid-template-columns: 1fr; }
       .hero-visual { max-width: 460px; }
-      .servicios, .proyectos { grid-template-columns: 1fr; }
-      .pasos { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
       .trans-grid { grid-template-columns: 1fr; gap: 22px; }
     }
     @media (max-width: 760px) {
@@ -280,7 +328,7 @@
       .soluciones { grid-template-columns: 1fr; }
       section { padding: 72px 0; }
       .hero { padding: 72px 0 80px; }
-      .pasos { grid-template-columns: 1fr; }
+      .pasos, .pilares { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -296,11 +344,11 @@
       <a href="#inicio" aria-label="ZIRENA, inicio" style="display:block;flex:0 1 166px;min-width:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="91 85 768 96" width="166" height="21" fill="none" role="img" aria-label="ZIRENA" style="display:block;max-width:100%;height:auto"><path d="M93 85H191V97.022L112 168.152H191V180.174H91V168.152L170 97.022H93V85Z" fill="#F4F2ED"/><path d="M259 85H245V180.174H259V85Z" fill="#F4F2ED"/><path d="M316 85H371C395 85 410 98.0238 410 118.561C410 132.086 399 140.602 382 144.108L411 180.174H393L350 133.088C358 133.088 364 133.088 370 133.088C386 133.088 396 128.58 396 118.561C396 105.538 386 97.022 370 97.022H330V180.174H316V85Z" fill="#F4F2ED"/><path d="M467 85H555V97.022H481V126.075H547V138.097H481V168.152H555V180.174H467V85Z" fill="#F4F2ED"/><path d="M607 85H620L687 160.137V85H701V180.174H688L621 105.037V180.174H607V85Z" fill="#F4F2ED"/><path d="M791 85H806L859 180.174H843L798.5 99.0256L754 180.174H738L791 85Z" fill="#F4F2ED"/><path d="M798.5 179.172C805.127 179.172 810.5 173.79 810.5 167.15C810.5 160.511 805.127 155.128 798.5 155.128C791.873 155.128 786.5 160.511 786.5 167.15C786.5 173.79 791.873 179.172 798.5 179.172Z" fill="#62A6A8"/></svg></a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menú</button>
       <ul class="nav-links" id="menu">
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#soluciones">Soluciones</a></li>
+        <li><a href="#servicio">Servicio</a></li>
+        <li><a href="#como-trabajo">Cómo trabajo</a></li>
+        <li><a href="#confianza">Confianza</a></li>
+        <li><a href="#sobre">Sobre mí</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#metodologia">Metodología</a></li>
-        <li><a href="#sobre">Sobre ZIRENA</a></li>
         <li><a href="#contacto" class="btn-nav">Contacto</a></li>
       </ul>
     </div>
@@ -311,11 +359,11 @@
     <section class="hero" id="inicio">
       <div class="contenedor hero-grid">
         <div>
-          <span class="etiqueta">Consultoría tecnológica</span>
-          <h1>Transformamos la manera de <em>trabajar.</em></h1>
-          <p class="lead">Ayudamos a pymes, emprendedores y profesionales independientes a ordenar su información, automatizar tareas repetitivas y tomar decisiones con claridad.</p>
+          <span class="etiqueta">Análisis de datos para pymes</span>
+          <h1>Ordeno tus datos para que <em>decidas con claridad.</em></h1>
+          <p class="lead">Ayudo a pymes, emprendedores y profesionales independientes a convertir información dispersa en paneles claros y decisiones más seguras.</p>
           <div class="hero-acciones">
-            <a href="#servicios" class="btn btn-primario">Conoce nuestros servicios</a>
+            <a href="#servicio" class="btn btn-primario">Conoce el servicio</a>
             <a href="#contacto" class="btn btn-secundario">Conversemos</a>
           </div>
         </div>
@@ -341,70 +389,18 @@
     <div class="transformacion">
       <div class="contenedor trans-grid">
         <div class="trans-item"><small>Datos dispersos</small><strong>Decisiones fundamentadas</strong></div>
-        <div class="trans-item"><small>Tareas repetitivas</small><strong>Procesos eficientes</strong></div>
         <div class="trans-item"><small>Información desordenada</small><strong>Claridad para trabajar</strong></div>
+        <div class="trans-item"><small>Cifras sin definir</small><strong>Métricas en las que confiar</strong></div>
       </div>
     </div>
 
-    <!-- 2. SERVICIOS -->
-    <section class="seccion-blanca" id="servicios">
+    <!-- 2. ¿TE SUENA FAMILIAR? -->
+    <section class="seccion-claro" id="familiar">
       <div class="contenedor">
         <div class="encabezado">
-          <span class="etiqueta">Servicios</span>
-          <h2>Tecnología con criterio, no tecnología por moda.</h2>
-          <p>Cada servicio parte de un problema concreto de tu negocio, no de una herramienta de moda.</p>
-        </div>
-
-        <div class="servicios">
-          <article class="tarjeta">
-            <span class="num">01</span>
-            <h3>Convierte tus datos en decisiones</h3>
-            <p>Ordenamos tu información y la convertimos en paneles claros para que veas cómo va tu negocio.</p>
-            <ul>
-              <li>Organización y limpieza de datos</li>
-              <li>Paneles de ventas y resultados</li>
-              <li>Indicadores de desempeño</li>
-              <li>Análisis de tendencias y estacionalidad</li>
-            </ul>
-            <p class="herramientas">Excel · Power Query · Power BI</p>
-          </article>
-
-          <article class="tarjeta">
-            <span class="num">02</span>
-            <h3>Automatiza tareas y recupera tiempo</h3>
-            <p>Conectamos las herramientas que ya usas para que las tareas repetitivas se hagan solas.</p>
-            <ul>
-              <li>Registro automático de clientes y pedidos</li>
-              <li>Notificaciones y seguimiento</li>
-              <li>Informes automáticos</li>
-              <li>Tareas administrativas automatizadas</li>
-            </ul>
-            <p class="herramientas">Make · Zapier · Google Sheets</p>
-          </article>
-
-          <article class="tarjeta">
-            <span class="num">03</span>
-            <h3>Inteligencia artificial con propósito</h3>
-            <p>Aplicamos IA a tareas específicas, siempre con supervisión humana y sin promesas exageradas.</p>
-            <ul>
-              <li>Asistentes para tareas específicas</li>
-              <li>Clasificación de consultas de clientes</li>
-              <li>Generación de respuestas y documentos</li>
-              <li>Extracción y resumen de información</li>
-            </ul>
-            <p class="herramientas">ChatGPT · Claude</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. SOLUCIONES PARA NEGOCIOS -->
-    <section class="seccion-claro" id="soluciones">
-      <div class="contenedor">
-        <div class="encabezado">
-          <span class="etiqueta">Soluciones para negocios</span>
+          <span class="etiqueta">Situaciones frecuentes</span>
           <h2>¿Te suena familiar alguna de estas situaciones?</h2>
-          <p>Estos son problemas habituales en negocios pequeños y medianos. Se pueden resolver con soluciones simples y bien pensadas.</p>
+          <p>Son problemas habituales en negocios pequeños y medianos. Se resuelven con análisis simples y bien pensados.</p>
         </div>
 
         <div class="soluciones">
@@ -413,28 +409,172 @@
             <p class="resultado">Un panel que reúne tus datos y te muestra qué se vende, cuándo y cuánto.</p>
           </div>
           <div class="solucion">
-            <p class="situacion">Anoto pedidos y clientes a mano, y a veces se me pasan cosas.</p>
-            <p class="resultado">Un registro automático que ordena cada pedido y te avisa del seguimiento.</p>
+            <p class="situacion">Cada persona me da números distintos y no sé cuál creer.</p>
+            <p class="resultado">Métricas definidas una sola vez, para que todos hablen de lo mismo.</p>
           </div>
           <div class="solucion">
-            <p class="situacion">Cada semana armo el mismo informe copiando y pegando datos.</p>
-            <p class="resultado">Un informe que se actualiza solo y llega listo a tu correo.</p>
+            <p class="situacion">No sé por qué bajaron mis ventas.</p>
+            <p class="resultado">Análisis de tendencias para entender qué cambió y cuándo.</p>
           </div>
           <div class="solucion">
-            <p class="situacion">Respondo todos los días las mismas consultas de clientes.</p>
-            <p class="resultado">Un asistente con IA que clasifica consultas y propone respuestas, con tu revisión final.</p>
+            <p class="situacion">Cada semana armo el mismo informe copiando y pegando.</p>
+            <p class="resultado">Un informe ordenado y reutilizable, con las mismas cifras siempre.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. PROYECTOS DEMOSTRATIVOS -->
-    <section class="seccion-oscura" id="proyectos">
+    <!-- 3. SERVICIO -->
+    <section class="seccion-blanca" id="servicio">
       <div class="contenedor">
         <div class="encabezado">
-          <span class="etiqueta">Proyectos demostrativos</span>
-          <h2>Ejemplos de lo que podemos construir.</h2>
-          <p>Estamos preparando casos demostrativos con datos de ejemplo para que veas cómo se vería una solución antes de contratarla.</p>
+          <span class="etiqueta">Servicio</span>
+          <h2>Análisis de datos con criterio.</h2>
+          <p>Parto siempre de un problema concreto de tu negocio, no de una herramienta de moda.</p>
+        </div>
+
+        <div class="servicio-grid">
+          <article class="tarjeta">
+            <span class="num">01</span>
+            <h3>Convierte tus datos en decisiones</h3>
+            <p>Tomo tus planillas, las ordeno y las convierto en paneles claros para que veas cómo va tu negocio.</p>
+            <ul>
+              <li>Limpieza y organización de datos</li>
+              <li>Paneles de ventas y resultados</li>
+              <li>Indicadores de desempeño</li>
+              <li>Análisis de tendencias</li>
+            </ul>
+            <p class="herramientas">Excel · Power BI · SQL · Python</p>
+          </article>
+
+          <article class="tarjeta tarjeta-recibes">
+            <span class="num">02</span>
+            <h3>Qué recibes</h3>
+            <p>Un resultado que puedes usar desde el primer día, sin depender de mí.</p>
+            <ul>
+              <li>Un panel funcionando</li>
+              <li>Un documento con la definición de tus métricas</li>
+              <li>Una explicación de cómo usarlo</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CÓMO TRABAJO -->
+    <section class="seccion-claro" id="como-trabajo">
+      <div class="contenedor">
+        <div class="encabezado">
+          <span class="etiqueta">Cómo trabajo</span>
+          <h2>Un proceso claro, de principio a fin.</h2>
+          <p>Sabrás qué haré, en qué plazos y qué recibirás, antes de empezar.</p>
+        </div>
+
+        <div class="pasos">
+          <div class="paso">
+            <h3>Conversamos</h3>
+            <p>Me cuentas tu negocio y qué decisión quieres tomar. Te presento una propuesta con alcance, plazos y valor.</p>
+          </div>
+          <div class="paso">
+            <h3>Definimos tus métricas</h3>
+            <p>Acordamos qué significa «venta» o «cliente activo» para tu negocio.</p>
+          </div>
+          <div class="paso">
+            <h3>Limpio y ordeno</h3>
+            <p>Corrijo errores y unifico tus datos en un solo lugar.</p>
+          </div>
+          <div class="paso">
+            <h3>Construyo tu panel</h3>
+            <p>Lo armo y lo reviso contigo, haciendo los ajustes necesarios.</p>
+          </div>
+          <div class="paso">
+            <h3>Te lo entrego</h3>
+            <p>Recibes el panel funcionando, explicado y documentado para que lo uses con confianza.</p>
+          </div>
+        </div>
+
+        <div class="principio">
+          <span class="punto"></span>
+          <div>
+            <strong>Uso inteligencia artificial como herramienta de apoyo para trabajar de forma más rápida y ordenada.</strong><br>
+            <span>La revisión y las decisiones finales siempre son humanas.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONFIANZA -->
+    <section class="seccion-oscura" id="confianza">
+      <div class="contenedor">
+        <div class="encabezado">
+          <span class="etiqueta">Confianza</span>
+          <h2>La IA no hace confiable un análisis. Lo hace el cuidado de los datos.</h2>
+          <p>La confianza nace de cuatro cosas, y en cada proyecto las cuido:</p>
+        </div>
+
+        <div class="pilares">
+          <div class="pilar">
+            <span class="num">01</span>
+            <h3>Datos limpios</h3>
+            <p>Corrijo duplicados, vacíos y errores antes de analizar.</p>
+          </div>
+          <div class="pilar">
+            <span class="num">02</span>
+            <h3>Métricas definidas</h3>
+            <p>Acordamos qué significa cada cifra, para que todos hablen de lo mismo.</p>
+          </div>
+          <div class="pilar">
+            <span class="num">03</span>
+            <h3>Permisos correctos</h3>
+            <p>Pido solo los datos necesarios y cuidamos quién puede ver qué.</p>
+          </div>
+          <div class="pilar">
+            <span class="num">04</span>
+            <h3>Validación humana</h3>
+            <p>Reviso cada resultado antes de que decidas con él, y cada cifra se puede rastrear a su fuente.</p>
+          </div>
+        </div>
+
+        <p class="nota-confianza">Si uso herramientas de IA con tu información, lo converso contigo antes.</p>
+      </div>
+    </section>
+
+    <!-- 6. SOBRE MÍ -->
+    <section class="seccion-blanca" id="sobre">
+      <div class="contenedor sobre-grid">
+        <div class="sobre-texto">
+          <span class="etiqueta" style="color: var(--petroleo)">Sobre mí</span>
+          <h2 style="margin-bottom: 22px;">Análisis, criterio y cercanía.</h2>
+          <p><strong>Soy Nicole. Estudié Agronomía en la PUC y un magíster en Economía Mundial, con foco en negocios internacionales, en Shandong Normal University (China).</strong> Hoy trabajo con Excel, Power BI, SQL y Python para convertir información dispersa en decisiones más claras.</p>
+          <p><strong>¿Por qué ZIRENA?</strong> El nombre nace de <em>Zhi</em> (<span lang="zh-Hans">智</span>, inteligencia) y <em>Rhea</em> (origen, flujo, creación). Me importa una idea: la tecnología no debería quedarse atrapada en la complejidad, sino fluir hacia las personas y ayudarlas a decidir mejor.</p>
+        </div>
+
+        <div class="valores">
+          <div class="valor">
+            <h3>Criterio</h3>
+            <p>Analizo antes de proponer, y recomiendo solo lo que tiene sentido para tu negocio.</p>
+          </div>
+          <div class="valor">
+            <h3>Claridad</h3>
+            <p>Explico con palabras simples, sin tecnicismos innecesarios.</p>
+          </div>
+          <div class="valor">
+            <h3>Cercanía profesional</h3>
+            <p>Hablas directamente conmigo, de principio a fin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROYECTOS -->
+    <!-- Si aún no tienes el panel listo, puedes ocultar esta sección completa
+         (y el enlace «Proyectos» del menú) hasta tener el caso terminado. -->
+    <section class="seccion-claro" id="proyectos">
+      <div class="contenedor">
+        <div class="encabezado">
+          <span class="etiqueta">Proyectos</span>
+          <h2>Un ejemplo de lo que puedo construir.</h2>
+          <p>Estoy preparando un caso demostrativo con datos de ejemplo, para que veas cómo se vería una solución antes de contratarla.</p>
         </div>
 
         <div class="proyectos">
@@ -443,99 +583,57 @@
             <h3>Panel de ventas para un negocio pequeño</h3>
             <p>Ventas, productos y tendencias en un solo tablero, hecho en Power BI con datos de ejemplo.</p>
           </article>
-          <article class="proyecto">
-            <span class="estado">En preparación</span>
-            <h3>Registro automático de pedidos</h3>
-            <p>Del formulario del cliente a una planilla ordenada, con aviso automático, usando Google Sheets y Make.</p>
-          </article>
-          <article class="proyecto">
-            <span class="estado">En preparación</span>
-            <h3>Asistente para consultas frecuentes</h3>
-            <p>Clasificación de consultas y borradores de respuesta con IA, con revisión humana.</p>
-          </article>
         </div>
         <p class="nota-proyectos">Los proyectos demostrativos usan información ficticia y no representan clientes reales.</p>
       </div>
     </section>
 
-    <!-- 5. METODOLOGÍA -->
-    <section class="seccion-claro" id="metodologia">
-      <div class="contenedor">
-        <div class="encabezado">
-          <span class="etiqueta">Metodología de trabajo</span>
-          <h2>Un proceso claro, de principio a fin.</h2>
-          <p>Sabrás qué se hará, en qué plazos y qué recibirás, antes de empezar.</p>
-        </div>
-
-        <div class="pasos">
-          <div class="paso">
-            <h3>Entendemos tu necesidad</h3>
-            <p>Conversamos sobre tu negocio, tus dificultades y los recursos que tienes.</p>
-          </div>
-          <div class="paso">
-            <h3>Analizamos y proponemos</h3>
-            <p>Identificamos oportunidades y te presentamos una propuesta con alcance, plazos y valor.</p>
-          </div>
-          <div class="paso">
-            <h3>Desarrollamos y ajustamos</h3>
-            <p>Construimos la solución, la revisamos contigo y hacemos los ajustes necesarios.</p>
-          </div>
-          <div class="paso">
-            <h3>Entregamos y documentamos</h3>
-            <p>Recibes la solución funcionando, con documentación para que puedas usarla con confianza.</p>
-          </div>
-        </div>
-
-        <div class="principio">
-          <span class="punto"></span>
-          <div>
-            <strong>Solo proponemos lo que aporta valor a tu negocio.</strong><br>
-            <span>Si una herramienta no resuelve tu problema, no la incluimos.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. SOBRE ZIRENA -->
-    <section class="seccion-blanca" id="sobre">
-      <div class="contenedor sobre-grid">
-        <div class="sobre-texto">
-          <span class="etiqueta" style="color: var(--petroleo)">Sobre ZIRENA</span>
-          <h2 style="margin-bottom: 22px;">Análisis, criterio y cercanía.</h2>
-          <p>ZIRENA es una consultoría tecnológica que nace para acercar el análisis de datos, la automatización y la inteligencia artificial a negocios que no cuentan con un equipo técnico.</p>
-          <p>Creemos que la tecnología vale cuando resuelve un problema real. Por eso escuchamos primero, explicamos con palabras simples y construimos soluciones que tu equipo pueda usar.</p>
-        </div>
-
-        <div class="valores">
-          <div class="valor">
-            <h3>Criterio</h3>
-            <p>Analizamos antes de proponer, y recomendamos solo lo que tiene sentido para tu negocio.</p>
-          </div>
-          <div class="valor">
-            <h3>Innovación con propósito</h3>
-            <p>Usamos datos, automatización e IA para resolver necesidades concretas.</p>
-          </div>
-          <div class="valor">
-            <h3>Cercanía profesional</h3>
-            <p>Comunicación clara, sin tecnicismos innecesarios y con soluciones accesibles.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. CONTACTO -->
+    <!-- 8. CONTACTO -->
     <section class="seccion-oscura contacto" id="contacto">
       <div class="contenedor">
         <span class="etiqueta">Contacto</span>
-        <h2>Cuéntanos qué quieres ordenar, automatizar o entender mejor.</h2>
-        <p>Escríbenos con una breve descripción de tu situación y te responderemos con los siguientes pasos.</p>
-        <div class="hero-acciones">
-          <!-- CAMBIAR: reemplaza hola@zirena.cl por tu correo real -->
-          <a href="mailto:hola@zirena.cl?subject=Consulta%20desde%20la%20web%20de%20ZIRENA" class="btn btn-primario">Escríbenos por correo</a>
-          <!-- CAMBIAR: reemplaza 56900000000 por tu número con código de país, sin + ni espacios -->
-          <a href="https://wa.me/56900000000" class="btn btn-secundario" target="_blank" rel="noopener">WhatsApp</a>
+        <h2>Cuéntame qué datos tienes y qué quieres entender de tu negocio.</h2>
+        <p>Déjame tus dudas aquí y te respondo con los siguientes pasos. Primera conversación sin costo.</p>
+
+        <!-- IMPORTANTE: reemplaza TU_CODIGO por el código que te da Formspree
+             (ej.: https://formspree.io/f/abcdwxyz). Mientras diga TU_CODIGO,
+             el formulario avisa que aún no está conectado. -->
+        <form class="formulario" id="formContacto" action="https://formspree.io/f/TU_CODIGO" method="POST">
+          <input type="hidden" name="_subject" value="Consulta desde la web de ZIRENA">
+          <div class="trampa" aria-hidden="true">
+            <label>No completar este campo <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" name="email" autocomplete="email" required>
+          </div>
+          <div class="campo">
+            <label for="rubro">Tu negocio o rubro <span class="opc">(opcional)</span></label>
+            <input type="text" id="rubro" name="rubro">
+          </div>
+          <div class="campo">
+            <label for="mensaje">¿Qué quieres ordenar o entender?</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Ej: tengo mis ventas en varias planillas y no sé qué producto me rinde más" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primario">Enviar mensaje</button>
+          <p class="form-nota">Usaré tus datos solo para responderte. Por favor, no incluyas contraseñas ni información sensible en este formulario.</p>
+          <p class="form-nota form-estado" id="formEstado" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="adjuntar">
+          <strong>¿Necesitas adjuntar un archivo?</strong>
+          <p>Escríbeme por correo y lo revisamos desde ahí.</p>
+          <div class="hero-acciones">
+            <a href="mailto:hola@zirena.cl?subject=Consulta%20desde%20la%20web%20de%20ZIRENA" class="btn btn-secundario">hola@zirena.cl</a>
+          </div>
+          <p class="nota-mini">Si tu archivo tiene datos de clientes o personas, anonimízalos antes de enviarlo.</p>
         </div>
-        <small>Primera conversación sin costo.</small>
       </div>
     </section>
   </main>
@@ -544,7 +642,7 @@
     <div class="contenedor foot-in">
       <div>
         <a href="#inicio" aria-label="ZIRENA, volver al inicio" style="display:block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="91 85 768 96" width="221" height="28" fill="none" role="img" aria-label="ZIRENA" style="display:block;max-width:100%;height:auto"><path d="M93 85H191V97.022L112 168.152H191V180.174H91V168.152L170 97.022H93V85Z" fill="#F4F2ED"/><path d="M259 85H245V180.174H259V85Z" fill="#F4F2ED"/><path d="M316 85H371C395 85 410 98.0238 410 118.561C410 132.086 399 140.602 382 144.108L411 180.174H393L350 133.088C358 133.088 364 133.088 370 133.088C386 133.088 396 128.58 396 118.561C396 105.538 386 97.022 370 97.022H330V180.174H316V85Z" fill="#F4F2ED"/><path d="M467 85H555V97.022H481V126.075H547V138.097H481V168.152H555V180.174H467V85Z" fill="#F4F2ED"/><path d="M607 85H620L687 160.137V85H701V180.174H688L621 105.037V180.174H607V85Z" fill="#F4F2ED"/><path d="M791 85H806L859 180.174H843L798.5 99.0256L754 180.174H738L791 85Z" fill="#F4F2ED"/><path d="M798.5 179.172C805.127 179.172 810.5 173.79 810.5 167.15C810.5 160.511 805.127 155.128 798.5 155.128C791.873 155.128 786.5 160.511 786.5 167.15C786.5 173.79 791.873 179.172 798.5 179.172Z" fill="#62A6A8"/></svg></a>
-        <p class="lema">Transformamos la manera de trabajar.</p>
+        <p class="lema">Inteligencia con voz propia · Santiago, Chile</p>
       </div>
       <p class="legal">© <span id="anio">2026</span> ZIRENA. Todos los derechos reservados.</p>
     </div>
@@ -566,6 +664,52 @@
     });
     // Año automático en el pie de página
     document.getElementById('anio').textContent = new Date().getFullYear();
+
+    // Formulario de contacto
+    (function () {
+      var form = document.getElementById('formContacto');
+      var estado = document.getElementById('formEstado');
+      if (!form) return;
+
+      function mostrar(tipo, texto) {
+        estado.className = 'form-nota form-estado' + (tipo ? ' ' + tipo : '');
+        estado.textContent = texto;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var destino = form.getAttribute('action') || '';
+        var enviar = form.querySelector('button[type="submit"]');
+
+        // Aviso para que el formulario nunca falle en silencio
+        if (destino.indexOf('TU_CODIGO') !== -1) {
+          mostrar('error', 'El formulario aún no está conectado. Mientras tanto, escríbeme a hola@zirena.cl.');
+          return;
+        }
+
+        enviar.disabled = true;
+        enviar.textContent = 'Enviando…';
+        mostrar('', '');
+
+        fetch(destino, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error('error');
+            form.reset();
+            mostrar('ok', '¡Gracias! Recibí tu mensaje y te responderé pronto.');
+          })
+          .catch(function () {
+            mostrar('error', 'No pude enviar tu mensaje. Inténtalo de nuevo o escríbeme a hola@zirena.cl.');
+          })
+          .then(function () {
+            enviar.disabled = false;
+            enviar.textContent = 'Enviar mensaje';
+          });
+      });
+    })();
 
     // Gráfica del inicio: pasa del desorden a la claridad (también al tocarla)
     (function () {
