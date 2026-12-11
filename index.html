@@ -189,8 +189,11 @@
         min-height: calc(100svh - var(--nav) + var(--salto) + var(--colchon));
         display: flex; flex-direction: column; justify-content: flex-start;
       }
-      .hero { justify-content: center; }
+      /* El inicio ahora también va arriba, igual que las demás secciones, con aire abajo para las 3 frases */
+      .hero { justify-content: flex-start; padding: var(--aire) 0 var(--pad-bot); }
     }
+    /* Al hacer clic en el logo, llega al tope de la página (mismo lugar que al cargar) */
+    #inicio { scroll-margin-top: var(--salto); }
     .seccion-claro { background: var(--marfil); }
     .seccion-blanca { background: var(--blanco); }
     .seccion-oscura { background: var(--azul); color: var(--marfil); }
