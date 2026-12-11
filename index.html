@@ -27,14 +27,17 @@
       --blanco: #FFFFFF;
       --radio: 14px;
       --ancho: 1120px;
-      --nav: 69px;          /* alto del menú (68px + 1px de borde) */
-      --seccion: 92px;      /* espacio vertical de cada sección */
+      --nav: 69px;                              /* alto del menú (68px + 1px de borde) */
+      --pad-top: 72px;                          /* espacio arriba de cada sección */
+      --pad-bot: 88px;                          /* espacio abajo de cada sección */
+      --salto: calc(var(--pad-top) - 24px);     /* cuánto "esconde" bajo el menú al saltar: deja 24px de aire sobre el título */
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* El -1px hace que cada sección quede 1px "metida" bajo el menú: así no se ve ninguna franja al saltar */
-    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) - 1px); }
+    /* Al saltar desde el menú, la parte alta de la sección queda escondida bajo el menú (es solo aire del mismo color),
+       así el título aparece arriba, a 24px del menú, y no se ve ninguna franja */
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) - var(--salto)); }
 
     body {
       font-family: 'Montserrat', Arial, sans-serif;
@@ -172,12 +175,12 @@
     .hero-visual .pie span:last-child { color: var(--turquesa); }
 
     /* ---------- Secciones (un solo lugar para el ritmo vertical) ---------- */
-    section { padding: var(--seccion) 0; }
+    section { padding: var(--pad-top) 0 var(--pad-bot); }
     .seccion-claro { background: var(--marfil); }
     .seccion-blanca { background: var(--blanco); }
     .seccion-oscura { background: var(--azul); color: var(--marfil); }
 
-    .encabezado { max-width: 640px; margin-bottom: 52px; }
+    .encabezado { max-width: 640px; margin-bottom: 40px; }
     .encabezado .etiqueta { color: var(--petroleo); }
     .seccion-oscura .encabezado .etiqueta { color: var(--turquesa); }
     h2 { font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.2; letter-spacing: -.005em; }
@@ -324,7 +327,7 @@
       .trans-grid { grid-template-columns: 1fr; gap: 22px; }
     }
     @media (max-width: 760px) {
-      :root { --seccion: 72px; }
+      :root { --pad-top: 56px; --pad-bot: 64px; }
       .menu-btn { display: block; }
       .nav-links {
         display: none; position: absolute; top: 100%; left: 0; right: 0;
