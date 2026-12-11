@@ -155,7 +155,7 @@
     .btn-secundario { border-color: rgba(215, 217, 213, .45); color: var(--marfil); }
     .btn-secundario:hover { border-color: var(--turquesa); color: var(--turquesa); }
 
-    .hero-visual { justify-self: center; width: 100%; max-width: 400px; }
+    .hero-visual { justify-self: center; width: 100%; max-width: 320px; }
     .juego { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .juego .f {
       position: relative; display: block; aspect-ratio: 1; background: var(--c, var(--turquesa));
@@ -175,9 +175,8 @@
     .juego .f8 { --c: var(--marfil); border-radius: 0 0 100% 0; }
     .hero-visual .pie { margin-top: 22px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--niebla); display: flex; justify-content: space-between; }
     .hero-visual .pie span:last-child { color: var(--turquesa); }
-    /* Encabezado de la gráfica: ZIRENA + lema, visible desde la primera pantalla */
-    .hero-visual .cabecera { margin-bottom: 22px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--niebla); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
-    .hero-visual .cabecera span:last-child { color: var(--turquesa); }
+    /* Lema centrado sobre la gráfica, visible desde la primera pantalla */
+    .hero-visual .cabecera { margin-bottom: 22px; text-align: center; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--turquesa); }
 
     /* ---------- Secciones (un solo lugar para el ritmo vertical) ---------- */
     section { padding: var(--pad-top) 0 var(--pad-bot); }
@@ -193,7 +192,12 @@
         display: flex; flex-direction: column; justify-content: flex-start;
       }
       /* El inicio ahora también va arriba, igual que las demás secciones, con aire abajo para las 3 frases */
-      .hero { justify-content: flex-start; padding: var(--aire) 0 var(--pad-bot); }
+      /* El inicio mide EXACTAMENTE una pantalla (sin el --colchon de las otras secciones) */
+      .hero {
+        justify-content: flex-start; padding: var(--aire) 0 40px;
+        min-height: calc(100vh - var(--nav));
+        min-height: calc(100svh - var(--nav));
+      }
     }
     /* Al hacer clic en el logo, llega al tope de la página (mismo lugar que al cargar) */
     #inicio { scroll-margin-top: var(--salto); }
@@ -210,8 +214,8 @@
 
     /* Transformación */
     /* Las 3 frases «antes → después» viven dentro de la primera pantalla (sobre fondo oscuro) */
-    .hero-transicion { position: relative; z-index: 1; margin-top: 56px; }
-    .hero-transicion .trans-grid { padding-top: 32px; border-top: 1px solid rgba(98, 166, 168, .3); }
+    .hero-transicion { position: relative; z-index: 1; margin-top: 40px; }
+    .hero-transicion .trans-grid { padding-top: 24px; border-top: 1px solid rgba(98, 166, 168, .3); }
     .hero-transicion .trans-item small { color: var(--niebla); opacity: .8; text-decoration-color: rgba(215, 217, 213, .4); }
     .hero-transicion .trans-item strong { color: var(--marfil); }
     .trans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
@@ -348,7 +352,7 @@
     }
     @media (max-width: 960px) {
       .hero-grid, .sobre-grid, .servicio-grid { grid-template-columns: 1fr; }
-      .hero-visual { max-width: 460px; }
+      .hero-visual { max-width: 340px; }
       .trans-grid { grid-template-columns: 1fr; gap: 22px; }
     }
     /* El menú se vuelve botón «Menú» antes (900px) porque ahora tiene un enlace más */
@@ -410,7 +414,7 @@
         </div>
 
         <div class="hero-visual" aria-hidden="true">
-          <div class="cabecera"><span>ZIRENA</span><span>Inteligencia con voz propia</span></div>
+          <div class="cabecera">Inteligencia con voz propia</div>
           <div class="juego" id="juego">
             <span class="f f0" style="--i:0;--dx:-60%;--dy:40%;--r:-90deg;--s:0.6"></span>
             <span class="f f1" style="--i:1;--dx:30%;--dy:-50%;--r:150deg;--s:1.25"></span>
