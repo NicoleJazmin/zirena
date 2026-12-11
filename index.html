@@ -177,6 +177,18 @@
 
     /* ---------- Secciones (un solo lugar para el ritmo vertical) ---------- */
     section { padding: var(--pad-top) 0 var(--pad-bot); }
+
+    /* Computador / laptop: cada sección ocupa como mínimo una pantalla completa.
+       Así todas se sienten del mismo tamaño y al saltar desde el menú nunca se asoma la siguiente.
+       Si una sección tiene más contenido que una pantalla, simplemente crece. */
+    @media (min-width: 961px) {
+      section {
+        min-height: calc(100vh - var(--nav) + var(--salto));
+        min-height: calc(100svh - var(--nav) + var(--salto));
+        display: flex; flex-direction: column; justify-content: flex-start;
+      }
+      .hero { justify-content: center; }
+    }
     .seccion-claro { background: var(--marfil); }
     .seccion-blanca { background: var(--blanco); }
     .seccion-oscura { background: var(--azul); color: var(--marfil); }
