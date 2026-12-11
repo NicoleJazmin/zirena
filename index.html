@@ -32,6 +32,7 @@
       --pad-bot: 88px;                          /* espacio abajo de cada sección */
       --aire: 48px;                             /* espacio entre el menú y el título al saltar (sube o baja este número a tu gusto) */
       --salto: calc(var(--pad-top) - var(--aire));
+      --colchon: 120px;                         /* alto extra de cada sección sobre una pantalla (solo computador) */
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -91,7 +92,7 @@
       border-bottom: 1px solid rgba(98, 166, 168, .2);
     }
     .nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
     .nav-links a {
       color: var(--niebla); text-decoration: none; font-size: .86rem; font-weight: 500;
       transition: color .2s;
@@ -183,8 +184,9 @@
        Si una sección tiene más contenido que una pantalla, simplemente crece. */
     @media (min-width: 961px) {
       section {
-        min-height: calc(100vh - var(--nav) + var(--salto));
-        min-height: calc(100svh - var(--nav) + var(--salto));
+        /* --colchon: margen extra para que NUNCA se asome la sección siguiente, aunque tu pantalla mida distinto */
+        min-height: calc(100vh - var(--nav) + var(--salto) + var(--colchon));
+        min-height: calc(100svh - var(--nav) + var(--salto) + var(--colchon));
         display: flex; flex-direction: column; justify-content: flex-start;
       }
       .hero { justify-content: center; }
@@ -201,7 +203,11 @@
     .seccion-oscura .encabezado p { color: var(--niebla); }
 
     /* Transformación */
-    .transformacion { background: var(--blanco); padding: 56px 0; border-bottom: 1px solid var(--niebla); }
+    /* Las 3 frases «antes → después» viven dentro de la primera pantalla (sobre fondo oscuro) */
+    .hero-transicion { position: relative; z-index: 1; margin-top: 56px; }
+    .hero-transicion .trans-grid { padding-top: 32px; border-top: 1px solid rgba(98, 166, 168, .3); }
+    .hero-transicion .trans-item small { color: var(--niebla); opacity: .8; text-decoration-color: rgba(215, 217, 213, .4); }
+    .hero-transicion .trans-item strong { color: var(--marfil); }
     .trans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
     .trans-item { padding-left: 18px; border-left: 2px solid var(--turquesa); }
     .trans-item small { display: block; font-size: .78rem; color: var(--petroleo); text-decoration: line-through; text-decoration-color: rgba(36, 75, 90, .4); }
@@ -339,8 +345,8 @@
       .hero-visual { max-width: 460px; }
       .trans-grid { grid-template-columns: 1fr; gap: 22px; }
     }
-    @media (max-width: 760px) {
-      :root { --pad-top: 56px; --pad-bot: 64px; }
+    /* El menú se vuelve botón «Menú» antes (900px) porque ahora tiene un enlace más */
+    @media (max-width: 900px) {
       .menu-btn { display: block; }
       .nav-links {
         display: none; position: absolute; top: 100%; left: 0; right: 0;
@@ -350,6 +356,9 @@
       .nav-links.abierto { display: flex; }
       .nav-links li a { display: block; padding: 14px 0; border-bottom: 1px solid rgba(215, 217, 213, .12); }
       .nav-links .btn-nav { text-align: center; margin-top: 16px; border: none; }
+    }
+    @media (max-width: 760px) {
+      :root { --pad-top: 56px; --pad-bot: 64px; }
       .soluciones { grid-template-columns: 1fr; }
       .hero { padding: 72px 0 80px; }
       .pasos, .pilares { grid-template-columns: 1fr; }
@@ -369,6 +378,7 @@
       <a href="#inicio" aria-label="ZIRENA, inicio" style="display:block;flex:0 1 166px;min-width:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="91 85 768 96" width="166" height="21" fill="none" role="img" aria-label="ZIRENA" style="display:block;max-width:100%;height:auto"><path d="M93 85H191V97.022L112 168.152H191V180.174H91V168.152L170 97.022H93V85Z" fill="#F4F2ED"/><path d="M259 85H245V180.174H259V85Z" fill="#F4F2ED"/><path d="M316 85H371C395 85 410 98.0238 410 118.561C410 132.086 399 140.602 382 144.108L411 180.174H393L350 133.088C358 133.088 364 133.088 370 133.088C386 133.088 396 128.58 396 118.561C396 105.538 386 97.022 370 97.022H330V180.174H316V85Z" fill="#F4F2ED"/><path d="M467 85H555V97.022H481V126.075H547V138.097H481V168.152H555V180.174H467V85Z" fill="#F4F2ED"/><path d="M607 85H620L687 160.137V85H701V180.174H688L621 105.037V180.174H607V85Z" fill="#F4F2ED"/><path d="M791 85H806L859 180.174H843L798.5 99.0256L754 180.174H738L791 85Z" fill="#F4F2ED"/><path d="M798.5 179.172C805.127 179.172 810.5 173.79 810.5 167.15C810.5 160.511 805.127 155.128 798.5 155.128C791.873 155.128 786.5 160.511 786.5 167.15C786.5 173.79 791.873 179.172 798.5 179.172Z" fill="#62A6A8"/></svg></a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menú</button>
       <ul class="nav-links" id="menu">
+        <li><a href="#familiar">Situaciones</a></li>
         <li><a href="#servicio">Servicio</a></li>
         <li><a href="#como-trabajo">Cómo trabajo</a></li>
         <li><a href="#confianza">Confianza</a></li>
@@ -408,16 +418,16 @@
           <div class="pie"><span>Del desorden</span><span>a la claridad</span></div>
         </div>
       </div>
-    </section>
 
-    <!-- TRANSFORMACIÓN -->
-    <div class="transformacion">
-      <div class="contenedor trans-grid">
-        <div class="trans-item"><small>Datos dispersos</small><strong>Decisiones fundamentadas</strong></div>
-        <div class="trans-item"><small>Información desordenada</small><strong>Claridad para trabajar</strong></div>
-        <div class="trans-item"><small>Cifras sin definir</small><strong>Métricas en las que confiar</strong></div>
+      <!-- TRANSFORMACIÓN (dentro de la primera pantalla, para que todos la vean) -->
+      <div class="contenedor hero-transicion">
+        <div class="trans-grid">
+          <div class="trans-item"><small>Datos dispersos</small><strong>Decisiones fundamentadas</strong></div>
+          <div class="trans-item"><small>Información desordenada</small><strong>Claridad para trabajar</strong></div>
+          <div class="trans-item"><small>Cifras sin definir</small><strong>Métricas en las que confiar</strong></div>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- 2. ¿TE SUENA FAMILIAR? -->
     <section class="seccion-claro" id="familiar">
