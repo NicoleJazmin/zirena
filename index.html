@@ -30,13 +30,14 @@
       --nav: 69px;                              /* alto del menú (68px + 1px de borde) */
       --pad-top: 72px;                          /* espacio arriba de cada sección */
       --pad-bot: 88px;                          /* espacio abajo de cada sección */
-      --salto: calc(var(--pad-top) - 24px);     /* cuánto "esconde" bajo el menú al saltar: deja 24px de aire sobre el título */
+      --aire: 48px;                             /* espacio entre el menú y el título al saltar (sube o baja este número a tu gusto) */
+      --salto: calc(var(--pad-top) - var(--aire));
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     /* Al saltar desde el menú, la parte alta de la sección queda escondida bajo el menú (es solo aire del mismo color),
-       así el título aparece arriba, a 24px del menú, y no se ve ninguna franja */
+       así el título aparece a la distancia que defines en --aire, y no se ve ninguna franja */
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) - var(--salto)); }
 
     body {
