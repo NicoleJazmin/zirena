@@ -602,11 +602,13 @@
         <!-- IMPORTANTE: reemplaza TU_CODIGO por el código que te da Formspree
              (ej.: https://formspree.io/f/abcdwxyz). Mientras diga TU_CODIGO,
              el formulario avisa que aún no está conectado. -->
-        <form class="formulario" id="formContacto" action="https://formspree.io/f/TU_CODIGO" method="POST">
-          <input type="hidden" name="_subject" value="Consulta desde la web de ZIRENA">
-          <div class="trampa" aria-hidden="true">
-            <label>No completar este campo <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
-          </div>
+        <form action="https://formspree.io/f/xeakarnq" method="POST">
+          <input type="text" name="nombre" placeholder="Tu nombre" required>
+          <input type="email" name="email" placeholder="Tu correo" required>
+          <textarea name="mensaje" placeholder="Cuéntame tu duda" required></textarea>
+          <input type="text" name="_gotcha" style="display:none">
+          <button type="submit">Enviar</button>
+        </form>
 
           <div class="campo">
             <label for="nombre">Nombre</label>
