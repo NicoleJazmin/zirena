@@ -27,14 +27,14 @@
       --blanco: #FFFFFF;
       --radio: 14px;
       --ancho: 1120px;
+      --nav: 69px;          /* alto del menú (68px + 1px de borde) */
+      --seccion: 92px;      /* espacio vertical de cada sección */
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 68px; }
-
-    section { padding: 64px 0; }
-    .encabezado { margin-bottom: 36px; }
+    /* El -1px hace que cada sección quede 1px "metida" bajo el menú: así no se ve ninguna franja al saltar */
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) - 1px); }
 
     body {
       font-family: 'Montserrat', Arial, sans-serif;
@@ -43,6 +43,7 @@
       color: var(--azul);
       background: var(--marfil);
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     img, svg { max-width: 100%; display: block; }
@@ -170,12 +171,11 @@
     .hero-visual .pie { margin-top: 22px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--niebla); display: flex; justify-content: space-between; }
     .hero-visual .pie span:last-child { color: var(--turquesa); }
 
-    /* ---------- Secciones ---------- */
-    section { padding: 92px 0; }
+    /* ---------- Secciones (un solo lugar para el ritmo vertical) ---------- */
+    section { padding: var(--seccion) 0; }
     .seccion-claro { background: var(--marfil); }
     .seccion-blanca { background: var(--blanco); }
     .seccion-oscura { background: var(--azul); color: var(--marfil); }
-    
 
     .encabezado { max-width: 640px; margin-bottom: 52px; }
     .encabezado .etiqueta { color: var(--petroleo); }
@@ -271,23 +271,27 @@
       content: ""; position: absolute; left: 50%; top: 50%; width: 560px; height: 560px;
       transform: translate(-50%, -50%); border-radius: 50%;
       border: 1px solid rgba(98, 166, 168, .25); box-shadow: 0 0 0 70px rgba(98, 166, 168, .04);
+      pointer-events: none;
     }
     .contacto .contenedor { position: relative; z-index: 1; }
     .contacto h2 { max-width: 640px; margin: 0 auto; }
     .contacto p { max-width: 520px; margin: 18px auto 0; color: var(--niebla); }
     .contacto .hero-acciones { justify-content: center; }
 
+    /* Formulario */
     .formulario { max-width: 560px; margin: 40px auto 0; text-align: left; display: grid; gap: 18px; }
     .campo label { display: block; font-weight: 500; font-size: .88rem; margin-bottom: 6px; color: var(--marfil); }
     .campo .opc { font-weight: 400; color: var(--niebla); opacity: .8; }
     .campo input, .campo textarea {
-      width: 100%; font: inherit; font-size: .95rem; color: var(--marfil);
+      display: block; width: 100%; font: inherit; font-size: 1rem; /* 16px: evita el zoom automático en iPhone */
+      color: var(--marfil);
       background: rgba(244, 242, 237, .07); border: 1px solid rgba(215, 217, 213, .35);
       border-radius: 10px; padding: 13px 16px;
+      transition: border-color .2s, background .2s;
     }
     .campo textarea { min-height: 140px; resize: vertical; }
     .campo input::placeholder, .campo textarea::placeholder { color: rgba(215, 217, 213, .55); }
-    .campo input:focus, .campo textarea:focus { border-color: var(--turquesa); }
+    .campo input:focus, .campo textarea:focus { border-color: var(--turquesa); background: rgba(244, 242, 237, .1); }
     .formulario button.btn { justify-self: start; cursor: pointer; font-family: inherit; }
     .formulario button.btn:disabled { opacity: .6; cursor: wait; transform: none; }
     .contacto .form-nota { margin: 0; max-width: none; text-align: left; font-size: .8rem; color: var(--niebla); opacity: .85; }
@@ -320,9 +324,10 @@
       .trans-grid { grid-template-columns: 1fr; gap: 22px; }
     }
     @media (max-width: 760px) {
+      :root { --seccion: 72px; }
       .menu-btn { display: block; }
       .nav-links {
-        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
         flex-direction: column; align-items: stretch; gap: 0;
         background: var(--azul); padding: 12px 24px 24px; border-bottom: 1px solid rgba(98, 166, 168, .2);
       }
@@ -330,9 +335,9 @@
       .nav-links li a { display: block; padding: 14px 0; border-bottom: 1px solid rgba(215, 217, 213, .12); }
       .nav-links .btn-nav { text-align: center; margin-top: 16px; border: none; }
       .soluciones { grid-template-columns: 1fr; }
-      section { padding: 72px 0; }
       .hero { padding: 72px 0 80px; }
       .pasos, .pilares { grid-template-columns: 1fr; }
+      .formulario button.btn { justify-self: stretch; text-align: center; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -599,23 +604,14 @@
         <h2>Cuéntame qué datos tienes y qué quieres entender de tu negocio.</h2>
         <p>Déjame tus dudas aquí y te respondo con los siguientes pasos. Primera conversación sin costo.</p>
 
-        <!-- IMPORTANTE: reemplaza TU_CODIGO por el código que te da Formspree
-             <!-- modify this form HTML and place wherever you want your form -->
-    <form
-      action="https://formspree.io/f/xeakarnq"
-      method="POST"
-    >
-      <label>
-        Your email:
-        <input type="email" name="email">
-      </label>
-      <label>
-        Your message:
-        <textarea name="message"></textarea>
-      </label>
-      <!-- your other form fields go here -->
-      <button type="submit">Send</button>
-    </form>
+        <!-- Formulario conectado a Formspree (un solo formulario, con el id que usa el script de abajo) -->
+        <form class="formulario" id="formContacto" action="https://formspree.io/f/xeakarnq" method="POST">
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde zirena.cl">
+
+          <!-- Trampa anti-spam: las personas no la ven, los robots sí la llenan -->
+          <div class="trampa" aria-hidden="true">
+            <label>No completar este campo <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          </div>
 
           <div class="campo">
             <label for="nombre">Nombre</label>
@@ -693,12 +689,6 @@
         e.preventDefault();
         var destino = form.getAttribute('action') || '';
         var enviar = form.querySelector('button[type="submit"]');
-
-        // Aviso para que el formulario nunca falle en silencio
-        if (destino.indexOf('TU_CODIGO') !== -1) {
-          mostrar('error', 'El formulario aún no está conectado. Mientras tanto, escríbeme a hola@zirena.cl.');
-          return;
-        }
 
         enviar.disabled = true;
         enviar.textContent = 'Enviando…';
