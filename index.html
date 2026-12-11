@@ -175,6 +175,9 @@
     .juego .f8 { --c: var(--marfil); border-radius: 0 0 100% 0; }
     .hero-visual .pie { margin-top: 22px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--niebla); display: flex; justify-content: space-between; }
     .hero-visual .pie span:last-child { color: var(--turquesa); }
+    /* Encabezado de la gráfica: ZIRENA + lema, visible desde la primera pantalla */
+    .hero-visual .cabecera { margin-bottom: 22px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--niebla); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
+    .hero-visual .cabecera span:last-child { color: var(--turquesa); }
 
     /* ---------- Secciones (un solo lugar para el ritmo vertical) ---------- */
     section { padding: var(--pad-top) 0 var(--pad-bot); }
@@ -407,6 +410,7 @@
         </div>
 
         <div class="hero-visual" aria-hidden="true">
+          <div class="cabecera"><span>ZIRENA</span><span>Inteligencia con voz propia</span></div>
           <div class="juego" id="juego">
             <span class="f f0" style="--i:0;--dx:-60%;--dy:40%;--r:-90deg;--s:0.6"></span>
             <span class="f f1" style="--i:1;--dx:30%;--dy:-50%;--r:150deg;--s:1.25"></span>
